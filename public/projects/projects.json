@@ -1,7 +1,7 @@
 {
   "$comment": "The one public source for /projects/. Rendered at build time by scripts/projects.mjs. Curated public summaries only.",
   "schema": "aknew-projects/1",
-  "updated": "2026-11-10",
+  "updated": "2026-12-06",
   "projects": [
     {
       "id": "aknewknowledge",
@@ -2493,6 +2493,21 @@
           }
         ]
       }
+    },
+    {
+      "id": "aknewplayer",
+      "name": "AKnewPlayer",
+      "status": "building",
+      "category": "Games",
+      "era": "current",
+      "summary": "An AI assistant that lets a person play games with the inputs they have, such as feet, head or voice, while it handles the fine motor control they choose to hand over. One button always takes control back. It runs entirely on our own computers, and Terraria is the first game.",
+      "aliases": [
+        "accessible game assistant",
+        "AI game player",
+        "Terraria AI player"
+      ],
+      "firstNoted": "2026-12",
+      "note": "Partly built. The first stage passed on 2026-12-06: a replay harness fed the same inputs to Terraria 10 times and got identical game logs every time. The local models it will use were measured on our own graphics card at 34 to 88 tokens per second."
     }
   ]
 }

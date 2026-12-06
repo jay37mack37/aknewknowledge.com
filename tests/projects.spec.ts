@@ -299,3 +299,14 @@ test('merged projects stay findable by their own historical names', async ({ pag
   await details.locator('summary').click()
   await expect(details.getByText('Midnight Crew', { exact: true })).toBeVisible()
 })
+
+test('the accessible game player is listed as building and findable by what it does', async ({ page }) => {
+  await page.goto('/projects/')
+  const search = page.getByRole('searchbox', { name: 'Search projects and ideas' })
+  const visible = page.locator('.project-row:visible')
+  for (const term of ['AKnewPlayer', 'terraria', 'feet head voice']) {
+    await search.fill(term)
+    await expect(visible.filter({ has: page.locator('[id="aknewplayer-name"]') }), term).toHaveCount(1)
+  }
+  await expect(page.locator('#aknewplayer .project-status')).toHaveText('Building')
+})
